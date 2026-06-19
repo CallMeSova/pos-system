@@ -108,132 +108,133 @@ body {
 }
 
 /* ===== COMPONENTS ===== */
+@layer components {
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
 
-/* Card */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    border: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: var(--radius);
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.15s ease;
-  cursor: pointer;
-  border: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 12px rgb(249 115 22 / 0.35);
+  }
 
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-  box-shadow: 0 4px 12px rgb(249 115 22 / 0.35);
-}
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--border);
+  }
 
-.btn-secondary {
-  background: var(--surface-2);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-.btn-secondary:hover:not(:disabled) {
-  background: var(--border);
-}
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text-primary);
+  }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text-secondary);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--text-primary);
-}
+  .btn-danger {
+    background: var(--danger-light);
+    color: var(--danger-text);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: white;
+  }
 
-.btn-danger {
-  background: var(--danger-light);
-  color: var(--danger-text);
-}
-.btn-danger:hover:not(:disabled) {
-  background: var(--danger);
-  color: white;
-}
+  .btn-success {
+    background: var(--success);
+    color: white;
+  }
+  .btn-success:hover:not(:disabled) {
+    background: #059669;
+    box-shadow: 0 4px 12px rgb(16 185 129 / 0.35);
+  }
 
-.btn-success {
-  background: var(--success);
-  color: white;
-}
-.btn-success:hover:not(:disabled) {
-  background: #059669;
-  box-shadow: 0 4px 12px rgb(16 185 129 / 0.35);
-}
+  /* Input */
+  .input-field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: var(--font-sans);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgb(249 115 22 / 0.12);
+  }
 
-/* Input */
-.input-field {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  font-family: var(--font-sans);
-  transition: border-color 0.15s, box-shadow 0.15s;
-  outline: none;
-}
-.input-field::placeholder {
-  color: var(--text-muted);
-}
-.input-field:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgb(249 115 22 / 0.12);
-}
+  /* Status badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-available  { background: var(--success-light); color: var(--success-text); }
+  .badge-occupied   { background: var(--danger-light);  color: var(--danger-text);  }
+  .badge-reserved   { background: var(--warning-light); color: var(--warning-text); }
+  .badge-pending    { background: var(--warning-light); color: var(--warning-text); }
+  .badge-cooking    { background: #FFF3E0; color: #E65100; }
+  .badge-served     { background: var(--success-light); color: var(--success-text); }
 
-/* Status badges */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.badge-available  { background: var(--success-light); color: var(--success-text); }
-.badge-occupied   { background: var(--danger-light);  color: var(--danger-text);  }
-.badge-reserved   { background: var(--warning-light); color: var(--warning-text); }
-.badge-pending    { background: var(--warning-light); color: var(--warning-text); }
-.badge-cooking    { background: #FFF3E0; color: #E65100; }
-.badge-served     { background: var(--success-light); color: var(--success-text); }
-
-/* KDS dark theme (kitchen only) */
-.kds-dark {
-  --background: #0F172A;
-  --surface: #1E293B;
-  --surface-2: #0F172A;
-  --border: #334155;
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  /* KDS dark theme (kitchen only) */
+  .kds-dark {
+    --background: #0F172A;
+    --surface: #1E293B;
+    --surface-2: #0F172A;
+    --border: #334155;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+  }
 }
